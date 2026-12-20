@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 #
 # Tooling for sillon-fictionnel.club
 #
@@ -15,13 +15,8 @@
 import argparse
 from os import walk
 import re
+import sys
 from datetime import datetime, timedelta
-
-# dateparser
-import dateparser
-
-# ISBN Obscure Library
-from isbnlib import meta
 
 SERVICE = "wiki"
 host = "sillon-fictionnel.club"
@@ -79,7 +74,7 @@ def extract_date(path=None):
     for line in f.readlines():
         if line.startswith("date"):
             date_post = line.split("=")[1].replace("\"", "").rstrip().lstrip()
-            return dateparser.parse(date_post)
+            return datetime.fromisoformat(date_post)
 
 
 def extract_url(path=None):
@@ -174,6 +169,10 @@ parser.add_argument(
     default=31,
 )
 
+if len(sys.argv) == 1:
+    parser.print_help()
+    parser.exit()
+
 args = parser.parse_args()
 
 if args.missing:
@@ -184,6 +183,16 @@ if args.missing:
             print(article)
 
 if args.lookup:
+    try:
+        from isbnlib import meta
+    except ModuleNotFoundError as exc:
+        if exc.name != "isbnlib":
+            raise
+        parser.error(
+            "--lookup requires isbnlib. In a virtual environment, run: "
+            "python3 -m pip install isbnlib"
+        )
+
     for article in get_article():
         isbn = extract_isbn(path=article)
         if not isbn:
