@@ -2,7 +2,7 @@ baseURL = 'https://sillon-fictionnel.club/'
 title = 'le sillon fictionnel'
 tagline = 'Le Sillon Fictionnel, un espace dédié à la passion de la lecture au sein d’un club un peu atypique.'
 theme = 'writeonly'
-copyright = '© 2024-2025 Le Sillon Fictionnel - contenu sous licence creativecommons.org CC BY 4.0. Le Sillon Fictionnel est mis à disposition selon les termes de la Licence Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0 International.'                                                              
+copyright = '© Le Sillon Fictionnel - contenu sous licence creativecommons.org CC BY 4.0. Le Sillon Fictionnel est mis à disposition selon les termes de la Licence Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0 International.'
 defaultContentLanguage = 'fr'
 
 [mediaTypes]

@@ -1,5 +1,6 @@
 import "./_bootstrap";
 import "./footnotes";
+import "./copyright-clock";
 
 // Keep anchor targets and the gallery toolbar below the menu as it wraps.
 document.addEventListener("DOMContentLoaded", () => {
