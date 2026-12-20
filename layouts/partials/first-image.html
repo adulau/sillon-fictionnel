@@ -1,0 +1,13 @@
+{{/* Le HTML rendu inclut aussi les images Markdown par référence. */}}
+{{ $image := dict }}
+{{ range findRESubmatch `<img\s+[^>]*?\bsrc="([^"]+)"` .Content 1 }}
+  {{ $src := index . 1 | htmlUnescape }}
+  {{ $image = dict "src" $src }}
+  {{ if hasPrefix $src "/images/" }}
+    {{ with resources.Get (strings.TrimPrefix "/" $src) }}
+      {{ $thumb := .Fit "400x540 webp q82" }}
+      {{ $image = merge $image (dict "src" $thumb.RelPermalink "width" $thumb.Width "height" $thumb.Height) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $image }}

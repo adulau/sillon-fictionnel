@@ -27,7 +27,19 @@
         {{ partial "shared/post-meta.html" . }}
         {{ partial "shared/post-categories.html" . }}
       </header>
-      <div class="home-summary">{{ .Summary }}</div>
+      <div class="home-summary">
+        {{ $post := . }}
+        {{ $summary := .Summary }}
+        {{ with partialCached "first-image.html" . .RelPermalink }}
+          <a class="enluminure" href="{{ $post.RelPermalink }}">
+            <img src="{{ .src }}" alt="{{ $post.Title }}" loading="lazy" decoding="async"
+                 {{ if .width }}width="{{ .width }}" height="{{ .height }}"{{ end }}>
+          </a>
+          {{/* L’enluminure remplace les images de l’extrait uniquement. */}}
+          {{ $summary = replaceRE `<p>(?:<a [^>]+>)?<img [^>]+>(?:</a>)?</p>|<img [^>]+>` "" $summary }}
+        {{ end }}
+        {{ $summary | safeHTML }}
+      </div>
       <a class="home-continue" href="{{ .RelPermalink }}">Feuilleter la suite<span class="visually-hidden"> de {{ .Title }}</span> →</a>
     </article>
   {{ end }}
