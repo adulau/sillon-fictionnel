@@ -3,7 +3,7 @@
 {{- $sharedSCSS := $sharedSCSS | css.Sass (dict "transpiler" "dartsass" "outputStyle" "compressed" "includePaths" (slice "assets")) -}}
 <style type="text/css" media="all">{{ $sharedSCSS.Content | safeCSS }}</style>
 {{ if eq .Layout "galerie" }}<link rel="stylesheet" href="{{ "galerie.css" | relURL }}">{{ end }}
-{{ if .IsHome }}<link rel="stylesheet" href="{{ "accueil.css" | relURL }}">{{ end }}
+{{ if or .IsHome (and .IsSection (eq .Section "post")) }}<link rel="stylesheet" href="{{ "accueil.css" | relURL }}">{{ end }}
 {{ if eq .Section "tags" }}<link rel="stylesheet" href="{{ "tags.css" | relURL }}">{{ end }}
 
 <!-- Load Shared JS -->

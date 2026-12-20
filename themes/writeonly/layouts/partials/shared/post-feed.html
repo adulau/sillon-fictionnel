@@ -1,0 +1,62 @@
+{{ $pager := . }}
+<main class="home-feed container flex-grow-1 pb-5" lang="fr">
+  <h1 class="visually-hidden">Chroniques du Sillon Fictionnel</h1>
+  <nav class="home-nav" aria-label="Parcourir les chroniques" id="sommaire">
+    {{ with $pager.Prev }}
+      <a class="newer" aria-label="Chroniques plus récentes" rel="prev" href="{{ .URL }}">←<span> Plus récentes</span></a>
+    {{ end }}
+    <details>
+      <summary>Sommaire</summary>
+      <ol>
+        {{ range $pager.Pages }}
+          <li><a href="#{{ path.Base .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+      </ol>
+    </details>
+    {{ with $pager.Next }}
+      <a class="older" aria-label="Chroniques plus anciennes" rel="next" href="{{ .URL }}"><span>Plus anciennes </span>→</a>
+    {{ end }}
+  </nav>
+
+  {{ range $pager.Pages }}
+    <article class="home-entry" id="{{ path.Base .RelPermalink }}" tabindex="-1">
+      <header>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ partial "shared/post-meta.html" . }}
+        {{ partial "shared/post-categories.html" . }}
+      </header>
+      <div class="home-summary">
+        {{ $post := . }}
+        {{ $summary := .Summary }}
+        {{ with partialCached "first-image.html" . .RelPermalink }}
+          <a class="enluminure" href="{{ $post.RelPermalink }}">
+            <img src="{{ .src }}" alt="{{ $post.Title }}" loading="lazy" decoding="async"
+                 {{ if .width }}width="{{ .width }}" height="{{ .height }}"{{ end }}>
+          </a>
+          {{/* L’enluminure remplace les images de l’extrait uniquement. */}}
+          {{ $summary = replaceRE `<p>(?:<a [^>]+>)?<img [^>]+>(?:</a>)?</p>|<img [^>]+>` "" $summary }}
+        {{ end }}
+        {{ $summary | safeHTML }}
+      </div>
+      <a class="home-continue" href="{{ .RelPermalink }}">Feuilleter la suite<span class="visually-hidden"> de {{ .Title }}</span> →</a>
+    </article>
+  {{ end }}
+
+  <nav class="home-pages" aria-label="Pages des chroniques">
+    <a href="#sommaire">↑ Sommaire</a>
+    {{ if gt $pager.TotalPages 1 }}
+      <div>
+        {{ range $pager.Pagers }}
+          {{ $distance := math.Abs (sub .PageNumber $pager.PageNumber) }}
+          {{ if eq .PageNumber $pager.PageNumber }}
+            <span aria-current="page">{{ .PageNumber }}</span>
+          {{ else if or (eq .PageNumber 1) (eq .PageNumber $pager.TotalPages) (eq $distance 1) }}
+            <a href="{{ .URL }}" aria-label="Page {{ .PageNumber }}">{{ .PageNumber }}</a>
+          {{ else if eq $distance 2 }}
+            <span aria-hidden="true">…</span>
+          {{ end }}
+        {{ end }}
+      </div>
+    {{ end }}
+  </nav>
+</main>
