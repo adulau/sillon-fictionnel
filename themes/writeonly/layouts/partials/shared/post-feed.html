@@ -20,7 +20,7 @@
 
   {{ range $pager.Pages }}
     <article class="home-entry" id="{{ path.Base .RelPermalink }}" tabindex="-1">
-      <header>
+      <header class="post-heading">
         <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
         {{ partial "shared/post-meta.html" . }}
         {{ partial "shared/post-categories.html" . }}
