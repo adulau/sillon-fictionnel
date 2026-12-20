@@ -1,0 +1,26 @@
+{{ define "main" }}
+<main class="container flex-grow-1 tag-browser" lang="fr">
+  <header class="tag-heading">
+    <h1>Mots-clés</h1>
+    <div id="tag-tools" hidden>
+      <input type="search" aria-label="Filtrer les mots-clés" placeholder="Filtrer les mots-clés…" autocomplete="off">
+      <select aria-label="Trier les mots-clés">
+        <option value="name">A – Z</option>
+        <option value="count">Fréquence</option>
+      </select>
+    </div>
+  </header>
+  <p role="status" class="text-muted">{{ len .Pages }} mots-clés</p>
+  <ul class="tag-index list-unstyled">
+    {{ range .Pages.ByTitle }}
+      <li data-count="{{ len .Pages }}">
+        <a href="{{ .RelPermalink }}">
+          <span>{{ .LinkTitle }}</span>
+          <small class="text-muted">{{ len .Pages }}<span class="visually-hidden"> chronique{{ if gt (len .Pages) 1 }}s{{ end }}</span></small>
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+  <script src="{{ "tags.js" | relURL }}" defer></script>
+</main>
+{{ end }}
