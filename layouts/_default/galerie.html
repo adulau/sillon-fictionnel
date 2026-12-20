@@ -1,10 +1,9 @@
 {{ define "main" }}
-  {{/* Le HTML rendu permet aussi de trouver les images Markdown par référence. */}}
   {{ $images := slice }}
   {{ range (where site.RegularPages "Section" "post").ByDate.Reverse }}
     {{ $post := . }}
-    {{ range findRESubmatch `<img\s+[^>]*?\bsrc="([^"]+)"` .Content 1 }}
-      {{ $images = $images | append (dict "post" $post "src" (index . 1 | htmlUnescape) "year" ($post.Date.Format "2006")) }}
+    {{ with partialCached "first-image.html" . .RelPermalink }}
+      {{ $images = $images | append (dict "post" $post "src" .src "year" ($post.Date.Format "2006")) }}
     {{ end }}
   {{ end }}
 
@@ -20,14 +19,8 @@
     <div class="gallery-grid">
       {{ $year := "" }}
       {{ range $i, $item := $images }}
-        {{ $src := .src }}
-        {{ if hasPrefix $src "/images/" }}
-          {{ with resources.Get (strings.TrimPrefix "/" $src) }}
-            {{ $src = (.Fit "400x540 webp q82").RelPermalink }}
-          {{ end }}
-        {{ end }}
         <a href="{{ .post.RelPermalink }}" {{ if ne $year .year }}id="annee-{{ .year }}"{{ end }}>
-          <img src="{{ $src }}" alt="{{ .post.Title }}" decoding="async" {{ if ge $i 10 }}loading="lazy"{{ end }}>
+          <img src="{{ .src }}" alt="{{ .post.Title }}" decoding="async" {{ if ge $i 10 }}loading="lazy"{{ end }}>
         </a>
         {{ $year = .year }}
       {{ end }}
