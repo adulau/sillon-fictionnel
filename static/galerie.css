@@ -5,7 +5,7 @@
 
 .gallery-toolbar {
   position: sticky;
-  top: 0;
+  top: var(--menu-height);
   z-index: 1;
   display: flex;
   align-items: center;
