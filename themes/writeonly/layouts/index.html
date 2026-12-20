@@ -2,6 +2,7 @@
 {{ $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
 {{ $pager := .Paginate $posts }}
 <main class="home-feed container flex-grow-1 pb-5" lang="fr">
+  <h1 class="visually-hidden">Chroniques du Sillon Fictionnel</h1>
   <nav class="home-nav" aria-label="Parcourir les chroniques" id="sommaire">
     {{ with $pager.Prev }}
       <a class="newer" aria-label="Chroniques plus récentes" rel="prev" href="{{ .URL }}">←<span> Plus récentes</span></a>
@@ -20,12 +21,15 @@
   </nav>
 
   {{ range $pager.Pages }}
-    <div id="{{ path.Base .RelPermalink }}" tabindex="-1">
-      {{ partial "shared/post-item.html" . }}
-      <div class="lead text-center py-2">
-        <a href="{{ .RelPermalink }}">Feuilleter la suite<span class="visually-hidden"> de {{ .Title }}</span> →</a>
-      </div>
-    </div>
+    <article class="home-entry" id="{{ path.Base .RelPermalink }}" tabindex="-1">
+      <header>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ partial "shared/post-meta.html" . }}
+        {{ partial "shared/post-categories.html" . }}
+      </header>
+      <div class="home-summary">{{ .Summary }}</div>
+      <a class="home-continue" href="{{ .RelPermalink }}">Feuilleter la suite<span class="visually-hidden"> de {{ .Title }}</span> →</a>
+    </article>
   {{ end }}
 
   <nav class="home-pages" aria-label="Pages des chroniques">

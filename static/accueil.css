@@ -8,7 +8,6 @@
 .home-nav {
   position: relative;
   border-block: 1px solid var(--bs-border-color);
-  margin-bottom: 1rem;
 }
 
 .home-nav a,
@@ -59,7 +58,6 @@
 .older { right: 0; }
 
 .home-pages {
-  margin-top: 3rem;
   border-top: 1px solid var(--bs-border-color);
 }
 
@@ -85,9 +83,13 @@
   overflow-wrap: anywhere;
 }
 
-.home-feed article img {
-  max-width: 100%;
+.home-summary img {
   height: auto;
+}
+
+.home-summary img,
+.home-summary audio {
+  max-width: 100%;
 }
 
 @media (max-width: 32rem) {
@@ -99,4 +101,56 @@
   .home-nav > a span {
     display: none;
   }
+}
+
+.home-entry {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  margin-inline: auto;
+  max-width: 46rem;
+}
+
+.home-entry + .home-entry {
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.home-entry h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  font-weight: bold;
+  text-align: center;
+  text-wrap: balance;
+  margin-bottom: 1rem;
+}
+
+.home-entry h2 a,
+.home-continue {
+  text-decoration: none;
+}
+
+.home-entry header a[href*="/tags/"] {
+  display: inline-block;
+  margin-inline: .2rem;
+  text-decoration: none;
+}
+
+.home-entry a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+.home-summary {
+  margin-block: 1.25rem 1rem;
+  font-size: clamp(1.15rem, 2vw, 1.3125rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.home-summary > :last-child {
+  margin-bottom: 0;
+}
+
+.home-continue {
+  font-size: 1.2rem;
+  font-style: italic;
 }
