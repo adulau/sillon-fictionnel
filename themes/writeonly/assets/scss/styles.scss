@@ -1,6 +1,6 @@
-@import "bootstrap";
-@import "markdown";
-@import "fonts";
+@use "bootstrap";
+@use "markdown";
+@use "fonts";
 
 body {
   font-size: 16px;

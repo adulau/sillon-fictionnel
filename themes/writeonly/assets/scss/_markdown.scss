@@ -1,7 +1,9 @@
+@use "../bootstrap/scss/variables";
+
 .markdown-content {
   font-size: 20px;
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
     margin-top: 3rem;
   }
 
@@ -44,8 +46,8 @@
       &::before {
         content: '\2610';
 
-        color: $light;
-        background-color: $dark;
+        color: variables.$light;
+        background-color: variables.$dark;
       }
 
       &:checked::before {
@@ -75,21 +77,21 @@
 
   table {
 
-    --#{$variable-prefix}table-bg: #{$table-bg};
-    --#{$variable-prefix}table-accent-bg: #{$table-accent-bg};
-    --#{$variable-prefix}table-striped-color: #{$table-striped-color};
-    --#{$variable-prefix}table-striped-bg: #{$table-striped-bg};
-    --#{$variable-prefix}table-active-color: #{$table-active-color};
-    --#{$variable-prefix}table-active-bg: #{$table-active-bg};
-    --#{$variable-prefix}table-hover-color: #{$table-hover-color};
-    --#{$variable-prefix}table-hover-bg: #{$table-hover-bg};
+    --#{variables.$variable-prefix}table-bg: #{variables.$table-bg};
+    --#{variables.$variable-prefix}table-accent-bg: #{variables.$table-accent-bg};
+    --#{variables.$variable-prefix}table-striped-color: #{variables.$table-striped-color};
+    --#{variables.$variable-prefix}table-striped-bg: #{variables.$table-striped-bg};
+    --#{variables.$variable-prefix}table-active-color: #{variables.$table-active-color};
+    --#{variables.$variable-prefix}table-active-bg: #{variables.$table-active-bg};
+    --#{variables.$variable-prefix}table-hover-color: #{variables.$table-hover-color};
+    --#{variables.$variable-prefix}table-hover-bg: #{variables.$table-hover-bg};
 
     margin: 1em 0;
     width: 100%;
-    margin-bottom: $spacer;
-    color: $table-color;
-    vertical-align: $table-cell-vertical-align;
-    border-color: $table-border-color;
+    margin-bottom: variables.$spacer;
+    color: variables.$table-color;
+    vertical-align: variables.$table-cell-vertical-align;
+    border-color: variables.$table-border-color;
 
     // Target th & td
     // We need the child combinator to prevent styles leaking to nested tables which doesn't have a `.table` class.
@@ -97,10 +99,10 @@
     // Another advantage is that this generates less code and makes the selector less specific making it easier to override.
     // stylelint-disable-next-line selector-max-universal
     > :not(caption) > * > * {
-      padding: $table-cell-padding-y $table-cell-padding-x;
-      background-color: var(--#{$variable-prefix}table-bg);
-      border-bottom-width: $table-border-width;
-      box-shadow: inset 0 0 0 9999px var(--#{$variable-prefix}table-accent-bg);
+      padding: variables.$table-cell-padding-y variables.$table-cell-padding-x;
+      background-color: var(--#{variables.$variable-prefix}table-bg);
+      border-bottom-width: variables.$table-border-width;
+      box-shadow: inset 0 0 0 9999px var(--#{variables.$variable-prefix}table-accent-bg);
     }
 
     > tbody {
@@ -118,9 +120,9 @@
   }
 
   pre {
-    padding: $spacer;
-    border-radius: $spacer;
-    color: $light;
-    background-color: $dark;
+    padding: variables.$spacer;
+    border-radius: variables.$spacer;
+    color: variables.$light;
+    background-color: variables.$dark;
   }
 }
