@@ -10,3 +10,17 @@ body {
   text-justify: auto;
   text-align: auto;
 }
+
+:root {
+  --menu-height: 4.75rem;
+  scroll-padding-top: var(--menu-height);
+}
+
+.navbar.site-menu {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
+}
