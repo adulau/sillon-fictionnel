@@ -25,3 +25,35 @@ body {
   max-height: 100dvh;
   overflow-y: auto;
 }
+
+.copyright-clock {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+
+  [tabindex] {
+    cursor: help;
+    text-decoration: underline dotted;
+    text-underline-offset: .2em;
+  }
+
+  [role="tooltip"] {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    z-index: 1;
+    width: min(15rem, 85vw);
+    padding: .65rem;
+    white-space: normal;
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    font-size: 1rem;
+  }
+
+  time {
+    display: block;
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--bs-primary);
+  }
+}
