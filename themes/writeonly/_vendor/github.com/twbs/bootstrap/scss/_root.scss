@@ -1,3 +1,11 @@
+@use "sass:meta";
+@use "functions";
+@use "maps";
+@use "mixins/color-mode";
+@use "variables";
+@use "variables-dark";
+@use "vendor/rfs";
+
 :root,
 [data-bs-theme="light"] {
   // Note: Custom variable values only support SassScript inside `#{}`.
@@ -6,190 +14,190 @@
   //
   // Generate palettes for full colors, grays, and theme colors.
 
-  @each $color, $value in $colors {
-    --#{$prefix}#{$color}: #{$value};
+  @each $color, $value in variables.$colors {
+    --#{variables.$prefix}#{$color}: #{$value};
   }
 
-  @each $color, $value in $grays {
-    --#{$prefix}gray-#{$color}: #{$value};
+  @each $color, $value in variables.$grays {
+    --#{variables.$prefix}gray-#{$color}: #{$value};
   }
 
-  @each $color, $value in $theme-colors {
-    --#{$prefix}#{$color}: #{$value};
+  @each $color, $value in variables.$theme-colors {
+    --#{variables.$prefix}#{$color}: #{$value};
   }
 
-  @each $color, $value in $theme-colors-rgb {
-    --#{$prefix}#{$color}-rgb: #{$value};
+  @each $color, $value in maps.$theme-colors-rgb {
+    --#{variables.$prefix}#{$color}-rgb: #{$value};
   }
 
-  @each $color, $value in $theme-colors-text {
-    --#{$prefix}#{$color}-text: #{$value};
+  @each $color, $value in maps.$theme-colors-text {
+    --#{variables.$prefix}#{$color}-text: #{$value};
   }
 
-  @each $color, $value in $theme-colors-bg-subtle {
-    --#{$prefix}#{$color}-bg-subtle: #{$value};
+  @each $color, $value in maps.$theme-colors-bg-subtle {
+    --#{variables.$prefix}#{$color}-bg-subtle: #{$value};
   }
 
-  @each $color, $value in $theme-colors-border-subtle {
-    --#{$prefix}#{$color}-border-subtle: #{$value};
+  @each $color, $value in maps.$theme-colors-border-subtle {
+    --#{variables.$prefix}#{$color}-border-subtle: #{$value};
   }
 
-  --#{$prefix}white-rgb: #{to-rgb($white)};
-  --#{$prefix}black-rgb: #{to-rgb($black)};
-  --#{$prefix}body-color-rgb: #{to-rgb($body-color)};
-  --#{$prefix}body-bg-rgb: #{to-rgb($body-bg)};
+  --#{variables.$prefix}white-rgb: #{functions.to-rgb(variables.$white)};
+  --#{variables.$prefix}black-rgb: #{functions.to-rgb(variables.$black)};
+  --#{variables.$prefix}body-color-rgb: #{functions.to-rgb(variables.$body-color)};
+  --#{variables.$prefix}body-bg-rgb: #{functions.to-rgb(variables.$body-bg)};
 
   // Fonts
 
   // Note: Use `inspect` for lists so that quoted items keep the quotes.
   // See https://github.com/sass/sass/issues/2383#issuecomment-336349172
-  --#{$prefix}font-sans-serif: #{inspect($font-family-sans-serif)};
-  --#{$prefix}font-monospace: #{inspect($font-family-monospace)};
-  --#{$prefix}gradient: #{$gradient};
+  --#{variables.$prefix}font-sans-serif: #{meta.inspect(variables.$font-family-sans-serif)};
+  --#{variables.$prefix}font-monospace: #{meta.inspect(variables.$font-family-monospace)};
+  --#{variables.$prefix}gradient: #{variables.$gradient};
 
   // Root and body
   // scss-docs-start root-body-variables
-  @if $font-size-root != null {
-    --#{$prefix}root-font-size: #{$font-size-root};
+  @if variables.$font-size-root != null {
+    --#{variables.$prefix}root-font-size: #{variables.$font-size-root};
   }
-  --#{$prefix}body-font-family: #{inspect($font-family-base)};
-  @include rfs($font-size-base, --#{$prefix}body-font-size);
-  --#{$prefix}body-font-weight: #{$font-weight-base};
-  --#{$prefix}body-line-height: #{$line-height-base};
-  --#{$prefix}body-color: #{$body-color};
+  --#{variables.$prefix}body-font-family: #{meta.inspect(variables.$font-family-base)};
+  @include rfs.rfs(variables.$font-size-base, --#{variables.$prefix}body-font-size);
+  --#{variables.$prefix}body-font-weight: #{variables.$font-weight-base};
+  --#{variables.$prefix}body-line-height: #{variables.$line-height-base};
+  --#{variables.$prefix}body-color: #{variables.$body-color};
 
-  --#{$prefix}emphasis-color: #{$body-emphasis-color};
-  --#{$prefix}emphasis-color-rgb: #{to-rgb($body-emphasis-color)};
+  --#{variables.$prefix}emphasis-color: #{variables.$body-emphasis-color};
+  --#{variables.$prefix}emphasis-color-rgb: #{functions.to-rgb(variables.$body-emphasis-color)};
 
-  --#{$prefix}secondary-color: #{$body-secondary-color};
-  --#{$prefix}secondary-color-rgb: #{to-rgb($body-secondary-color)};
-  --#{$prefix}secondary-bg: #{$body-secondary-bg};
-  --#{$prefix}secondary-bg-rgb: #{to-rgb($body-secondary-bg)};
+  --#{variables.$prefix}secondary-color: #{variables.$body-secondary-color};
+  --#{variables.$prefix}secondary-color-rgb: #{functions.to-rgb(variables.$body-secondary-color)};
+  --#{variables.$prefix}secondary-bg: #{variables.$body-secondary-bg};
+  --#{variables.$prefix}secondary-bg-rgb: #{functions.to-rgb(variables.$body-secondary-bg)};
 
-  --#{$prefix}tertiary-color: #{$body-tertiary-color};
-  --#{$prefix}tertiary-color-rgb: #{to-rgb($body-tertiary-color)};
-  --#{$prefix}tertiary-bg: #{$body-tertiary-bg};
-  --#{$prefix}tertiary-bg-rgb: #{to-rgb($body-tertiary-bg)};
+  --#{variables.$prefix}tertiary-color: #{variables.$body-tertiary-color};
+  --#{variables.$prefix}tertiary-color-rgb: #{functions.to-rgb(variables.$body-tertiary-color)};
+  --#{variables.$prefix}tertiary-bg: #{variables.$body-tertiary-bg};
+  --#{variables.$prefix}tertiary-bg-rgb: #{functions.to-rgb(variables.$body-tertiary-bg)};
 
-  @if $body-text-align != null {
-    --#{$prefix}body-text-align: #{$body-text-align};
+  @if variables.$body-text-align != null {
+    --#{variables.$prefix}body-text-align: #{variables.$body-text-align};
   }
-  --#{$prefix}body-bg: #{$body-bg};
-  --#{$prefix}body-bg-rgb: #{to-rgb($body-bg)};
+  --#{variables.$prefix}body-bg: #{variables.$body-bg};
+  --#{variables.$prefix}body-bg-rgb: #{functions.to-rgb(variables.$body-bg)};
   // scss-docs-end root-body-variables
 
-  @if $headings-color != null {
-    --#{$prefix}heading-color: #{$headings-color};
+  @if variables.$headings-color != null {
+    --#{variables.$prefix}heading-color: #{variables.$headings-color};
   }
 
-  --#{$prefix}link-color: #{$link-color};
-  --#{$prefix}link-color-rgb: #{to-rgb($link-color)};
-  --#{$prefix}link-decoration: #{$link-decoration};
+  --#{variables.$prefix}link-color: #{variables.$link-color};
+  --#{variables.$prefix}link-color-rgb: #{functions.to-rgb(variables.$link-color)};
+  --#{variables.$prefix}link-decoration: #{variables.$link-decoration};
 
-  --#{$prefix}link-hover-color: #{$link-hover-color};
-  --#{$prefix}link-hover-color-rgb: #{to-rgb($link-hover-color)};
+  --#{variables.$prefix}link-hover-color: #{variables.$link-hover-color};
+  --#{variables.$prefix}link-hover-color-rgb: #{functions.to-rgb(variables.$link-hover-color)};
 
-  @if $link-hover-decoration != null {
-    --#{$prefix}link-hover-decoration: #{$link-hover-decoration};
+  @if variables.$link-hover-decoration != null {
+    --#{variables.$prefix}link-hover-decoration: #{variables.$link-hover-decoration};
   }
 
-  --#{$prefix}code-color: #{$code-color};
-  --#{$prefix}highlight-bg: #{$mark-bg};
+  --#{variables.$prefix}code-color: #{variables.$code-color};
+  --#{variables.$prefix}highlight-bg: #{variables.$mark-bg};
 
   // scss-docs-start root-border-var
-  --#{$prefix}border-width: #{$border-width};
-  --#{$prefix}border-style: #{$border-style};
-  --#{$prefix}border-color: #{$border-color};
-  --#{$prefix}border-color-translucent: #{$border-color-translucent};
+  --#{variables.$prefix}border-width: #{variables.$border-width};
+  --#{variables.$prefix}border-style: #{variables.$border-style};
+  --#{variables.$prefix}border-color: #{variables.$border-color};
+  --#{variables.$prefix}border-color-translucent: #{variables.$border-color-translucent};
 
-  --#{$prefix}border-radius: #{$border-radius};
-  --#{$prefix}border-radius-sm: #{$border-radius-sm};
-  --#{$prefix}border-radius-lg: #{$border-radius-lg};
-  --#{$prefix}border-radius-xl: #{$border-radius-xl};
-  --#{$prefix}border-radius-2xl: #{$border-radius-2xl};
-  --#{$prefix}border-radius-pill: #{$border-radius-pill};
+  --#{variables.$prefix}border-radius: #{variables.$border-radius};
+  --#{variables.$prefix}border-radius-sm: #{variables.$border-radius-sm};
+  --#{variables.$prefix}border-radius-lg: #{variables.$border-radius-lg};
+  --#{variables.$prefix}border-radius-xl: #{variables.$border-radius-xl};
+  --#{variables.$prefix}border-radius-2xl: #{variables.$border-radius-2xl};
+  --#{variables.$prefix}border-radius-pill: #{variables.$border-radius-pill};
   // scss-docs-end root-border-var
 
-  --#{$prefix}box-shadow: #{$box-shadow};
-  --#{$prefix}box-shadow-sm: #{$box-shadow-sm};
-  --#{$prefix}box-shadow-lg: #{$box-shadow-lg};
-  --#{$prefix}box-shadow-inset: #{$box-shadow-inset};
+  --#{variables.$prefix}box-shadow: #{variables.$box-shadow};
+  --#{variables.$prefix}box-shadow-sm: #{variables.$box-shadow-sm};
+  --#{variables.$prefix}box-shadow-lg: #{variables.$box-shadow-lg};
+  --#{variables.$prefix}box-shadow-inset: #{variables.$box-shadow-inset};
 
-  --#{$prefix}emphasis-color: #{$emphasis-color};
+  --#{variables.$prefix}emphasis-color: #{variables.$emphasis-color};
 
   // scss-docs-start form-control-vars
-  --#{$prefix}form-control-bg: var(--#{$prefix}body-bg);
-  --#{$prefix}form-control-disabled-bg: var(--#{$prefix}secondary-bg);
+  --#{variables.$prefix}form-control-bg: var(--#{variables.$prefix}body-bg);
+  --#{variables.$prefix}form-control-disabled-bg: var(--#{variables.$prefix}secondary-bg);
   // scss-docs-end form-control-vars
 
-  --#{$prefix}highlight-bg: #{$mark-bg};
+  --#{variables.$prefix}highlight-bg: #{variables.$mark-bg};
 
-  @each $name, $value in $grid-breakpoints {
-    --#{$prefix}breakpoint-#{$name}: #{$value};
+  @each $name, $value in variables.$grid-breakpoints {
+    --#{variables.$prefix}breakpoint-#{$name}: #{$value};
   }
 }
 
-@if $enable-dark-mode {
-  @include color-mode(dark, true) {
+@if variables.$enable-dark-mode {
+  @include color-mode.color-mode(dark, true) {
     // scss-docs-start root-dark-mode-vars
-    --#{$prefix}body-color: #{$body-color-dark};
-    --#{$prefix}body-color-rgb: #{to-rgb($body-color-dark)};
-    --#{$prefix}body-bg: #{$body-bg-dark};
-    --#{$prefix}body-bg-rgb: #{to-rgb($body-bg-dark)};
+    --#{variables.$prefix}body-color: #{variables-dark.$body-color-dark};
+    --#{variables.$prefix}body-color-rgb: #{functions.to-rgb(variables-dark.$body-color-dark)};
+    --#{variables.$prefix}body-bg: #{variables-dark.$body-bg-dark};
+    --#{variables.$prefix}body-bg-rgb: #{functions.to-rgb(variables-dark.$body-bg-dark)};
 
-    --#{$prefix}emphasis-color: #{$body-emphasis-color-dark};
-    --#{$prefix}emphasis-color-rgb: #{to-rgb($body-emphasis-color-dark)};
+    --#{variables.$prefix}emphasis-color: #{variables-dark.$body-emphasis-color-dark};
+    --#{variables.$prefix}emphasis-color-rgb: #{functions.to-rgb(variables-dark.$body-emphasis-color-dark)};
 
-    --#{$prefix}secondary-color: #{$body-secondary-color-dark};
-    --#{$prefix}secondary-color-rgb: #{to-rgb($body-secondary-color-dark)};
-    --#{$prefix}secondary-bg: #{$body-secondary-bg-dark};
-    --#{$prefix}secondary-bg-rgb: #{to-rgb($body-secondary-bg-dark)};
+    --#{variables.$prefix}secondary-color: #{variables-dark.$body-secondary-color-dark};
+    --#{variables.$prefix}secondary-color-rgb: #{functions.to-rgb(variables-dark.$body-secondary-color-dark)};
+    --#{variables.$prefix}secondary-bg: #{variables-dark.$body-secondary-bg-dark};
+    --#{variables.$prefix}secondary-bg-rgb: #{functions.to-rgb(variables-dark.$body-secondary-bg-dark)};
 
-    --#{$prefix}tertiary-color: #{$body-tertiary-color-dark};
-    --#{$prefix}tertiary-color-rgb: #{to-rgb($body-tertiary-color-dark)};
-    --#{$prefix}tertiary-bg: #{$body-tertiary-bg-dark};
-    --#{$prefix}tertiary-bg-rgb: #{to-rgb($body-tertiary-bg-dark)};
+    --#{variables.$prefix}tertiary-color: #{variables-dark.$body-tertiary-color-dark};
+    --#{variables.$prefix}tertiary-color-rgb: #{functions.to-rgb(variables-dark.$body-tertiary-color-dark)};
+    --#{variables.$prefix}tertiary-bg: #{variables-dark.$body-tertiary-bg-dark};
+    --#{variables.$prefix}tertiary-bg-rgb: #{functions.to-rgb(variables-dark.$body-tertiary-bg-dark)};
 
-    --#{$prefix}emphasis-color: #{$emphasis-color-dark};
+    --#{variables.$prefix}emphasis-color: #{variables-dark.$emphasis-color-dark};
 
-    --#{$prefix}primary-text: #{$primary-text-dark};
-    --#{$prefix}secondary-text: #{$secondary-text-dark};
-    --#{$prefix}success-text: #{$success-text-dark};
-    --#{$prefix}info-text: #{$info-text-dark};
-    --#{$prefix}warning-text: #{$warning-text-dark};
-    --#{$prefix}danger-text: #{$danger-text-dark};
-    --#{$prefix}light-text: #{$light-text-dark};
-    --#{$prefix}dark-text: #{$dark-text-dark};
+    --#{variables.$prefix}primary-text: #{variables-dark.$primary-text-dark};
+    --#{variables.$prefix}secondary-text: #{variables-dark.$secondary-text-dark};
+    --#{variables.$prefix}success-text: #{variables-dark.$success-text-dark};
+    --#{variables.$prefix}info-text: #{variables-dark.$info-text-dark};
+    --#{variables.$prefix}warning-text: #{variables-dark.$warning-text-dark};
+    --#{variables.$prefix}danger-text: #{variables-dark.$danger-text-dark};
+    --#{variables.$prefix}light-text: #{variables-dark.$light-text-dark};
+    --#{variables.$prefix}dark-text: #{variables-dark.$dark-text-dark};
 
-    --#{$prefix}primary-bg-subtle: #{$primary-bg-subtle-dark};
-    --#{$prefix}secondary-bg-subtle: #{$secondary-bg-subtle-dark};
-    --#{$prefix}success-bg-subtle: #{$success-bg-subtle-dark};
-    --#{$prefix}info-bg-subtle: #{$info-bg-subtle-dark};
-    --#{$prefix}warning-bg-subtle: #{$warning-bg-subtle-dark};
-    --#{$prefix}danger-bg-subtle: #{$danger-bg-subtle-dark};
-    --#{$prefix}light-bg-subtle: #{$light-bg-subtle-dark};
-    --#{$prefix}dark-bg-subtle: #{$dark-bg-subtle-dark};
+    --#{variables.$prefix}primary-bg-subtle: #{variables-dark.$primary-bg-subtle-dark};
+    --#{variables.$prefix}secondary-bg-subtle: #{variables-dark.$secondary-bg-subtle-dark};
+    --#{variables.$prefix}success-bg-subtle: #{variables-dark.$success-bg-subtle-dark};
+    --#{variables.$prefix}info-bg-subtle: #{variables-dark.$info-bg-subtle-dark};
+    --#{variables.$prefix}warning-bg-subtle: #{variables-dark.$warning-bg-subtle-dark};
+    --#{variables.$prefix}danger-bg-subtle: #{variables-dark.$danger-bg-subtle-dark};
+    --#{variables.$prefix}light-bg-subtle: #{variables-dark.$light-bg-subtle-dark};
+    --#{variables.$prefix}dark-bg-subtle: #{variables-dark.$dark-bg-subtle-dark};
 
-    --#{$prefix}primary-border-subtle: #{$primary-border-subtle-dark};
-    --#{$prefix}secondary-border-subtle: #{$secondary-border-subtle-dark};
-    --#{$prefix}success-border-subtle: #{$success-border-subtle-dark};
-    --#{$prefix}info-border-subtle: #{$info-border-subtle-dark};
-    --#{$prefix}warning-border-subtle: #{$warning-border-subtle-dark};
-    --#{$prefix}danger-border-subtle: #{$danger-border-subtle-dark};
-    --#{$prefix}light-border-subtle: #{$light-border-subtle-dark};
-    --#{$prefix}dark-border-subtle: #{$dark-border-subtle-dark};
+    --#{variables.$prefix}primary-border-subtle: #{variables-dark.$primary-border-subtle-dark};
+    --#{variables.$prefix}secondary-border-subtle: #{variables-dark.$secondary-border-subtle-dark};
+    --#{variables.$prefix}success-border-subtle: #{variables-dark.$success-border-subtle-dark};
+    --#{variables.$prefix}info-border-subtle: #{variables-dark.$info-border-subtle-dark};
+    --#{variables.$prefix}warning-border-subtle: #{variables-dark.$warning-border-subtle-dark};
+    --#{variables.$prefix}danger-border-subtle: #{variables-dark.$danger-border-subtle-dark};
+    --#{variables.$prefix}light-border-subtle: #{variables-dark.$light-border-subtle-dark};
+    --#{variables.$prefix}dark-border-subtle: #{variables-dark.$dark-border-subtle-dark};
 
-    --#{$prefix}heading-color: #{$headings-color-dark};
+    --#{variables.$prefix}heading-color: #{variables-dark.$headings-color-dark};
 
-    --#{$prefix}link-color: #{$link-color-dark};
-    --#{$prefix}link-hover-color: #{$link-hover-color-dark};
-    --#{$prefix}link-color-rgb: #{to-rgb($link-color-dark)};
-    --#{$prefix}link-hover-color-rgb: #{to-rgb($link-hover-color-dark)};
+    --#{variables.$prefix}link-color: #{variables-dark.$link-color-dark};
+    --#{variables.$prefix}link-hover-color: #{variables-dark.$link-hover-color-dark};
+    --#{variables.$prefix}link-color-rgb: #{functions.to-rgb(variables-dark.$link-color-dark)};
+    --#{variables.$prefix}link-hover-color-rgb: #{functions.to-rgb(variables-dark.$link-hover-color-dark)};
 
-    --#{$prefix}code-color: #{$code-color-dark};
+    --#{variables.$prefix}code-color: #{variables-dark.$code-color-dark};
 
-    --#{$prefix}border-color: #{$border-color-dark};
-    --#{$prefix}border-color-translucent: #{$border-color-translucent-dark};
+    --#{variables.$prefix}border-color: #{variables-dark.$border-color-dark};
+    --#{variables.$prefix}border-color-translucent: #{variables-dark.$border-color-translucent-dark};
     // scss-docs-end root-dark-mode-vars
   }
 }

@@ -1,0 +1,15 @@
+// Shared defaults used by both functions and variables to avoid a module cycle.
+$white:    #fff !default;
+$black:    #000 !default;
+$color-contrast-light:     $white !default;
+$escaped-characters: (
+  ("<", "%3c"),
+  (">", "%3e"),
+  ("#", "%23"),
+  ("(", "%28"),
+  (")", "%29"),
+) !default;
+$variable-prefix:             bs- !default; // Deprecated in v5.2.0 for the shorter `$prefix`
+$prefix:                      $variable-prefix !default;
+$min-contrast-ratio:   4.5 !default;
+$color-contrast-dark:      $black !default;

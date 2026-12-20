@@ -1,11 +1,14 @@
-@each $color, $value in $theme-colors {
-  .link-#{$color} {
-    color: $value if($enable-important-utilities, !important, null);
+@use "../functions";
+@use "../variables";
 
-    @if $link-shade-percentage != 0 {
+@each $color, $value in variables.$theme-colors {
+  .link-#{$color} {
+    color: $value if(sass(variables.$enable-important-utilities): !important);
+
+    @if variables.$link-shade-percentage != 0 {
       &:hover,
       &:focus {
-        color: if(color-contrast($value) == $color-contrast-light, shade-color($value, $link-shade-percentage), tint-color($value, $link-shade-percentage)) if($enable-important-utilities, !important, null);
+        color: if(sass(functions.color-contrast($value) == variables.$color-contrast-light): functions.shade-color($value, variables.$link-shade-percentage); else: functions.tint-color($value, variables.$link-shade-percentage)) if(sass(variables.$enable-important-utilities): !important);
       }
     }
   }

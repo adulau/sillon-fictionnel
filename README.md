@@ -37,7 +37,7 @@ Votre participation est la bienvenue ! Si vous souhaitez contribuer à notre pro
 - Vous pouvez reprendre un texte existant pour vous assurer que la structure soit respectée.
 
 ## Test et évaluation
-Pour générer le site en local, installez Hugo et Dart Sass (version 1.79.0 ou ultérieure pour `color.channel`). Vérifiez que les commandes `hugo` et `sass` sont dans le PATH. Depuis la racine du dépôt, lancez `hugo` pour générer le dossier `public/` ou `hugo server` pour prévisualiser le site. Le script `build.sh` déploie aussi le site par `rsync` après une génération réussie.
+Pour générer le site en local, installez Hugo et Dart Sass (version 1.97.3 ou ultérieure pour la nouvelle syntaxe de `if()`). Vérifiez que les commandes `hugo` et `sass` sont dans le PATH. Depuis la racine du dépôt, lancez `hugo` pour générer le dossier `public/` ou `hugo server` pour prévisualiser le site. Le script `build.sh` déploie aussi le site par `rsync` après une génération réussie.
 
 Il y a une [GitHub action](https://github.com/adulau/sillon-fictionnel/actions) qui permet de voir si tout se passe bien avec notre ami Hugo. Lors de vos contributions, n'hésitez pas à voir le résultat.
 
