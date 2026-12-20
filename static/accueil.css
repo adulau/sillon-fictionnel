@@ -160,30 +160,9 @@
   float: left;
   width: clamp(6.5rem, 29%, 11rem);
   margin: .35rem clamp(.85rem, 3vw, 1.5rem) .5rem 0;
-  position: relative;
-  padding: 4px;
-  border: 1px solid #bc995b;
+  padding: 3px;
+  border: .5px solid #ded5c4;
   outline-offset: 4px;
-}
-
-.enluminure::before,
-.enluminure::after {
-  content: "";
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  background: #a62936;
-  transform: rotate(45deg);
-}
-
-.enluminure::before {
-  top: -3px;
-  left: -3px;
-}
-
-.enluminure::after {
-  bottom: -3px;
-  right: -3px;
 }
 
 .enluminure img {
