@@ -1,7 +1,7 @@
 +++
 title = "les auteurs"
 description = "les auteurs Sillonesques"
-date = "2026-03-16"
+date = "2026-12-20"
 author = "les Sillonneurs"
 summary = ""
 +++
@@ -17,6 +17,7 @@ summary = ""
 - [Chlore - Thibault Lang-Willar](/post/chlore)
 - [Claude Garamont](/post/claude-garamont)
 - [Cloé du Trèfle - La Lueur](/post/cloe-du-trefle)
+- [Codex Urbanus](/post/codex-urbanus)
 - [Deux Filles Nues](/post/deux-filles-nues)
 - [Devenir Écrivain](/post/devenir-ecrivain)
 - [Du Rififi à Ménilmontant](/post/du-rififi-a-menilmontant)
@@ -25,6 +26,7 @@ summary = ""
 - [Gremlins](/post/gremlins)
 - [Harrison Miller - Valleys](/post/harrison-miller-valleys)
 - [Incognita Incognita ou le plaisir de trouver ce qu’on ne cherchait pas de Mark Forsyth](/post/incognita-incognita)
+- [Influence - Salle 717A](/post/influence)
 - [Chronique - l'Innommable H.](/post/innommable-h)
 - [Invader in Conversation with Hans Ulrich Obrist](/post/invader)
 - [Joseph Mitchell - Le Fond du port](/post/joseph-mitchell-le-fond-du-port)
@@ -38,6 +40,7 @@ summary = ""
 - [Le dernier jour de Howard Phillips Lovecraft](/post/le-dernier-jour-de-hpl)
 - [Le désastre urbain et la crise de l’art contemporain](/post/le-desastre-urbain)
 - [le film de notre conscience](/post/le-film-de-notre-conscience)
+- [Le Paradis Perdu - Soldout](/post/le-paradis-perdu)
 - [Le roman des regards](/post/le-roman-des-regards)
 - [Le Tampographe: Chroniques de la rue du Repos](/post/le-tampographe-sardon)
 - [Chronique - Libertés d'écoute - Le son, véhicule de la relation](/post/liberte-d-ecoute)
@@ -66,13 +69,16 @@ summary = ""
 - [Se faire avoir](/post/se-faire-avoir)
 - [Spectres de ma vie](/post/spectres-de-ma-vie)
 - [Sphinx - Anne F. Garréta](/post/sphinx)
+- [Street Art, Paysage Mental Récit Mural](/post/street-art)
 - [Audrey Tautou – Superfacial](/post/superfacial)
 - [the loop - comédie de Robin Goupil au théâtre des béliers](/post/the-loop)
+- [La nouvelle chasse aux sorcières, du maccarthysme à la traque des artistes](/post/traque-des-artistes)
 - [Trop chaud](/post/trop-chaud)
 - [Chronique - Vallée du silicium](/post/valee-du-silicium)
 - [Vivian Maier - claire-obscure](/post/vivian-maier-claire-obscure)
 - [Vivonne de Jérôme Leroy](/post/vivonne)
 - [Chronique - Voyages sans bagages - Tove Jansson](/post/voyages-sans-bagages)
+- [Winogrand Color](/post/winogrand-color)
 
 ## Alexandre Dulaunoy & Miles Davos
 - [La beauté des ruines – Barbara Israël](/post/la-beaute-des-ruines)
@@ -90,6 +96,7 @@ summary = ""
 
 ## H. Galois
 - [Commandant](/post/commandant)
+- [Fictions artificielles](/post/fictions-artificielles)
 - [L'affaire de la rue Transnonain](/post/l-affaire-de-la-rue-transnonain)
 - [La plus secrète mémoire des hommes](/post/la_plus_secrete_memoire_des_hommes)
 - [Les furtifs](/post/lesfurtifs)
@@ -153,6 +160,7 @@ summary = ""
 - [Notes sur le sumo](/post/notes-sur-le-sumo)
 - [Notre besoin de consolation est impossible à rassasier](/post/notre-besoin-de-consolation)
 - [Qui laisse passer la lumière](/post/qui-laisse-passer-la-lumiere)
+- [Resurrection Man](/post/resurrection-man)
 - [Retour sur un départ manqué](/post/retour-sur-un-départ-manqué)
 - [Revoir Comanche](/post/revoir-comanche)
 - [Saccades stochastiques](/post/saccades-stochastiques)
@@ -170,6 +178,9 @@ summary = ""
 - [Werewolf Jones & Sons - Deluxe Summer Fun Annual](/post/werewolf-jones)
 - [Wolven](/post/wolven)
 - [zboing zboing](/post/zboing-zboing)
+
+## Mouvement Rectiligne
+- [GHB](/post/ghb)
 
 ## Serge Tellene
 - [Chronique - Le gourmet solitaire](/post/le-gourmet-solitaire)
