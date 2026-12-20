@@ -60,6 +60,11 @@ defaultContentLanguage = 'fr'
     url = "/auteurs"
     weight = 6
 
+  [[menus.main]]
+    name = "En images"
+    url = "/en-images/"
+    weight = 7
+
 [taxonomies]
   series = 'series'
   tags = 'tags'
@@ -109,3 +114,10 @@ defaultContentLanguage = 'fr'
       unsafe = false
       xhtml = false
 
+# Exposer les originaux à Hugo pour créer les vignettes de la galerie.
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static/images"
+  target = "assets/images"

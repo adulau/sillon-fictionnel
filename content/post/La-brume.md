@@ -12,7 +12,7 @@ Je suis tombé sur _La brume l'emportera_ de Stéphane Arnier par hasard en foui
 
 Le projet promet une aventure épique, sorte de "buddy book" où l'on suit deux personnages "que tout oppose" (formule fourre-tout surexploitée) alors que le monde est lentement recouvert d'une brume qui dissout tout ce qu'elle touche.
 
-![](https://mnemos.com/wp-content/uploads/2024/01/C1-La-Brume-lemportera-2024-OK-736x1024.jpg)
+![](https://mnemos.com/wp-content/uploads/2024/02/la-brume-lemportera.png)
 
 Les premiers chapitres sont très accrocheurs. On y découvre Keb Gris-de-Pierre, un ancien paysan qui fuit la brume et finit par rencontrer Maramazoe, une guerrière expérimentée qui l'embarque de force dans une quête pour dissiper la fameuse brume. Les chapitres suivants souffrent de quelques longueurs et sont plutôt contemplatifs. Par contre, en arrivant dans la deuxième moitié, quelle claque ! On est pris par l'intrigue, les enjeux et le côté humain des personnages, pour un final qui tient en haleine.
 
