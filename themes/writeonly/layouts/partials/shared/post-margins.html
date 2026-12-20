@@ -1,0 +1,20 @@
+{{/* Le jour zéro du mois suivant donne le dernier jour du mois courant. */}}
+{{ $days := (.Date.AddDate 0 1 (int (sub 0 .Date.Day))).Day }}
+<time class="post-margin publication" datetime="{{ .Date.Format "2006-01-02" }}">
+  <span>{{ time.Format "Monday" .Date }}</span>
+  <strong>{{ .Date.Day }}</strong>
+  <span class="post-scale" aria-hidden="true">
+    {{- range seq $days -}}
+      <i{{ if eq . $.Date.Day }} class="publication-day"{{ end }}></i>
+    {{- end -}}
+  </span>
+  <span>{{ time.Format "January 2006" .Date }}</span>
+</time>
+<span class="post-margin reading">
+  <span>lecture</span>
+  <strong>{{ .ReadingTime }} <small>min</small></strong>
+  <span class="post-scale" aria-hidden="true">
+    {{ range seq .ReadingTime }}<i></i>{{ end }}
+  </span>
+  <span>{{ .WordCount }} mots</span>
+</span>

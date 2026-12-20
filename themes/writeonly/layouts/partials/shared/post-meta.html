@@ -7,6 +7,7 @@
       {{ . }}
     </span>
   {{ end }}
+  <span class="post-stats">
   {{ with .ReadingTime }}
     <span class="d-inline-flex align-items-center small mx-2">
       <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-stopwatch-fill me-1" viewBox="0 0 16 16">
@@ -30,8 +31,10 @@
       </svg>
       {{ . }} mots et d'autres choses
     </span>
-    <br />
   {{ end }}
+  </span>
+  <br>
+  {{ if eq .Section "post" }}{{ partialCached "shared/post-margins.html" . .RelPermalink }}{{ end }}
   {{ with .Params.tags }}
     <i class="fa-solid fa-tags"></i>
   {{ end }}
