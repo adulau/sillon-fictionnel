@@ -4,6 +4,7 @@
 <style type="text/css" media="all">{{ $sharedSCSS.Content | safeCSS }}</style>
 {{ if eq .Layout "galerie" }}<link rel="stylesheet" href="{{ "galerie.css" | relURL }}">{{ end }}
 {{ if .IsHome }}<link rel="stylesheet" href="{{ "accueil.css" | relURL }}">{{ end }}
+{{ if eq .Section "tags" }}<link rel="stylesheet" href="{{ "tags.css" | relURL }}">{{ end }}
 
 <!-- Load Shared JS -->
 {{- $sharedJS := resources.Get "js/index.js" -}}

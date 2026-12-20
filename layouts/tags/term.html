@@ -1,0 +1,25 @@
+{{ define "main" }}
+<main class="container flex-grow-1 tag-browser" lang="fr">
+  <a href="{{ .Parent.RelPermalink }}">← Tous les mots-clés</a>
+  <header class="tag-heading">
+    <h1>{{ .Title }}</h1>
+    <span class="text-muted">{{ len .Pages }} chronique{{ if gt (len .Pages) 1 }}s{{ end }}</span>
+  </header>
+  <ul class="tag-posts list-unstyled">
+    {{ range .Pages.ByDate.Reverse }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan 2006" }}</time>
+        <div>
+          <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+          {{ range .GetTerms "tags" }}
+            {{ if ne .RelPermalink $.RelPermalink }}
+              <a class="related-tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+            {{ end }}
+          {{ end }}
+        </div>
+      </li>
+    {{ end }}
+  </ul>
+  <a href="{{ .Parent.RelPermalink }}">← Tous les mots-clés</a>
+</main>
+{{ end }}
