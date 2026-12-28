@@ -147,7 +147,7 @@
     "stylelint": "^14.16.0",
     "stylelint-config-twbs-bootstrap": "^7.0.0",
     "terser": "5.51.3",
-    "vnu-jar": "22.9.29"
+    "vnu-jar": "26.12.22"
   },
   "files": [
     "dist/{css,js}/*.{css,js,map}",
